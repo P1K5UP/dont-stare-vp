@@ -1,0 +1,2 @@
+// Put supplied media in /assets/custom, then replace nulls with relative paths.
+export const ASSETS=Object.freeze({textures:{wall:null,concrete:null,arcadeCabinet:null,missingPoster:null,photoFrames:[]},images:{titleCard:null,entityPortrait:null,posters:[],environmentalPhotos:[]},audio:{music:{menu:null,exploration:null,tension:null,hunt:null,elevator:null},ambience:{basement:null,ventilation:null,electricalHum:null},sfx:{footsteps:null,doorSlam:null,barricade:null,locker:null,vent:null,stinger:null,attack:null,fuse:null,revive:null,distraction:null,whisper:null}}});

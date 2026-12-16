@@ -1,0 +1,10 @@
+{
+  "name": "dont-stare-flask-arcade",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "check": "for file in src/*.js tests/*.mjs; do node --check \"$file\"; done"
+  }
+}
