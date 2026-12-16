@@ -16,7 +16,7 @@ Serve the repository root over HTTP (ES modules do not work reliably from file:/
 ```sh
 python -m http.server 8080
 ```
-Open http://localhost:8080. Multiplayer uses PeerJS signaling and browser peer-to-peer data channels.
+Open http://localhost:8080. Multiplayer uses PeerJS signaling and browser peer-to-peer data channels. Run `npm test` and `npm run check` for floor and syntax smoke checks.
 
 ## Extending the game
 Add a new floor entry to FLOORS in src/floor.js with its grid, spawns, lore and entity profile. Place supplied media in assets/custom and replace null entries in src/assets.js with relative URLs.
@@ -29,4 +29,4 @@ Audio is created after a user gesture and resumed on pointer/keyboard gestures, 
 The room host owns the authoritative simulation. Heartbeats run every four seconds and a peer is only considered stale after a longer timeout. Disconnecting one peer does not tear down the lobby. PeerJS is suitable for a lightweight browser demo; a dedicated WebSocket authority is recommended for production scale.
 
 ## Controls
-WASD move · Mouse look · Shift sprint · E interact/hide/scavenge · F flashlight · Hold V cover mouth · G noise-maker · Q ping · Esc pause.
+WASD move · Mouse look · Shift sprint · E interact/hide/scavenge/revive · F flashlight · Hold V cover mouth and mute mic · G noise-maker · Q ping · Esc pause. Enable the optional proximity mic in the lobby.
