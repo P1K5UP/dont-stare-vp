@@ -1,0 +1,3 @@
+export const CONFIG=Object.freeze({game:{tickRate:20,snapshotRate:12,maxPlayers:4},player:{walk:1.65,sprint:2.45,ghost:3.2,staminaDrain:27,staminaRecover:13},entity:{walk:1.05,hunt:1.8,hearRadius:9,sightRadius:11,forgetAfter:9,checkHideChance:.42},net:{heartbeatMs:4000,timeoutMs:22000,maxReconnects:4},audio:{master:.7,effects:.8}});
+export const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+export const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
