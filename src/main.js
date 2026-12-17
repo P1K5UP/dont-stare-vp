@@ -4,7 +4,7 @@ import {GameEngine} from "./game.js";
 import {Renderer} from "./renderer.js";
 import {AudioDirector} from "./audio.js";
 import {lineClear} from "./floor.js";
-const $=id=>document.getElementById(id),ui={menu:$("menu"),lobby:$("lobby"),hud:$("hud"),pause:$("pause"),results:$("results"),status:$("menu-status"),error:$("menu-error"),lobbyStatus:$("lobby-status"),crew:$("crew"),crewHud:$("crew-hud"),objective:$("objective"),sub:$("sub-objective"),prompt:$("prompt"),toast:$("toast"),mouth:$("mouth"),ghost:$("ghost"),carry:$("carry")};
+const $=id=>document.getElementById(id),ui={menu:$("menu"),lobby:$("lobby"),hud:$("hud"),pause:$("pause"),results:$("results"),status:$("menu-status"),error:$("menu-error"),lobbyStatus:$("lobby-status"),crew:$("crew"),crewHud:$("crew-hud"),objective:$("objective"),sub:$("sub-objective"),prompt:$("prompt"),toast:$("toast"),mouth:$("mouth"),ghost:$("ghost"),carry:$("carry"),stamina:$("stamina"),battery:$("battery"),noise:$("noise")};
 const canvas=$("world"),renderer=new Renderer(canvas),audio=new AudioDirector();const runtimeError=$("runtime-error");let net=null,game=null,host=false,solo=false,paused=false,keys=new Set(),last=performance.now(),sendAt=0,toastTimer=0,locked=false,cover=false,room="",entityVisible=false,musicKey="",stepAt=0;
 function screen(name){for(const k of ["menu","lobby","pause","results"])ui[k].classList.toggle("active",k===name);ui.hud.classList.toggle("active",name==="game");}
 function toast(t){ui.toast.textContent=t;ui.toast.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>ui.toast.classList.remove("on"),3200);}
