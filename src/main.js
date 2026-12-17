@@ -26,7 +26,7 @@ $("join").onclick=async()=>{try{ui.error.textContent="";ui.status.textContent="T
 $("solo").onclick=()=>{solo=true;host=true;startGame([{id:"local",name:playerName(),host:true}],true);};
 $("start").onclick=()=>{if(!host||!net)return;const players=net.players.slice();startGame(players,true);net.broadcast({type:"start",players});};
 $("copy-code").onclick=()=>navigator.clipboard?.writeText(room).then(()=>toast("FREQUENCY COPIED."));$("voice").onclick=async()=>{try{await net.enableVoice();$("voice").textContent="MIC LIVE // HOLD V TO MUTE";toast("PROXIMITY MIC LIVE. HOLD V TO COVER YOUR MOUTH.");}catch(e){toast(e.message);}};
-const leave=()=>{net?.close();net=null;game=null;keys.clear();paused=false;frameFailed=false;runtimeError?.classList.remove("on");screen("menu");ui.ghost.classList.remove("on");};$("leave").onclick=$("exit").onclick=$("results-exit").onclick=leave;
+const leave=()=>{net?.close();net=null;game=null;keys.clear();paused=false;frameFailed=false;runtimeError?.classList.remove("on");screen("menu");ui.ghost.classList.remove("on");};$("runtime-menu").onclick=leave;$("leave").onclick=$("exit").onclick=$("results-exit").onclick=leave;
 $("resume").onclick=()=>{paused=false;screen("game");canvas.requestPointerLock?.();};$("again").onclick=()=>screen("lobby");
 $("player-name").value=localStorage.getItem("ds2-name")||"Operator";$("player-name").addEventListener("change",()=>localStorage.setItem("ds2-name",playerName()));
 canvas.addEventListener("click",()=>{if(game&&!paused)canvas.requestPointerLock?.();});document.addEventListener("pointerlockchange",()=>{locked=document.pointerLockElement===canvas;});
